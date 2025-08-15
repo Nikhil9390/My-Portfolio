@@ -1,0 +1,52 @@
+.button {
+  margin: 0;
+  height: auto;
+  background: transparent;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+
+  --border-right: 6px;
+  --text-stroke-color: rgba(255,255,255,0.6);
+  --animation-color: #37FF8B;
+  --fs-size: 2em;
+
+  letter-spacing: 3px;
+  text-decoration: none;
+  font-size: var(--fs-size);
+  font-family: "Arial", sans-serif;
+  position: relative;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--text-stroke-color);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.actual-text {
+  position: relative;
+  z-index: 1;
+}
+
+.hover-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--animation-color);
+  width: 0%;
+  height: 100%;
+  border-right: var(--border-right) solid var(--animation-color);
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: width 0.5s ease-in-out;
+  -webkit-text-stroke: 1px var(--animation-color);
+  z-index: 2;
+}
+
+/* Hover effect */
+.button:hover .hover-text {
+  width: 100%;
+  filter: drop-shadow(0 0 23px var(--animation-color));
+}
